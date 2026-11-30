@@ -5,18 +5,25 @@ import { ConfigModule } from '@nestjs/config';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver } from '@nestjs/apollo';
 import { AppResolver } from './app.resolver';
+import { ComponentsModule } from './components/components.module';
+import { DatabaseModule } from './database/database.module';
 
 @Module({
 	imports: [
 		ConfigModule.forRoot(),
 		GraphQLModule.forRoot({
-			driver: ApolloDriver,
-			playground: true,
+			driver: ApolloDriver, // GraphQL so'rovlarini Apollo Server qabul qilsin. Bu yagona majburiy sozlama.
+			playground: true, // localhost:3007/graphql ni brauzerda ochsangiz,
+			// GraphQL Playground chiqadi: so'rov yozib yuboradigan sahifa (Postman o'rnida).
 			uploads: false,
 			autoSchemaFile: true,
 		}),
+		ComponentsModule,
+		DatabaseModule,
 	],
 	controllers: [AppController],
-	providers: [AppService, AppResolver],
+	providers: [AppService, AppResolver], //Resolver controllers'ga emas, providers'ga qo'shiladi.
+	// Sababi: REST'da so'rovni controller qabul qiladi,
+	// GraphQL'da esa so'rovni bitta /graphql endpoint qabul qiladi va kerakli resolver'ga yo'naltiradi
 })
 export class AppModule {}
