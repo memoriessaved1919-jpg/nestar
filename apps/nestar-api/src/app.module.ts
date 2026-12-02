@@ -10,7 +10,7 @@ import { DatabaseModule } from './database/database.module';
 
 @Module({
 	imports: [
-		ConfigModule.forRoot(),
+		ConfigModule.forRoot(), // .env faylni o'qib, process.env ga qo'shadi
 		GraphQLModule.forRoot({
 			driver: ApolloDriver, // GraphQL so'rovlarini Apollo Server qabul qilsin. Bu yagona majburiy sozlama.
 			playground: true, // localhost:3007/graphql ni brauzerda ochsangiz,
