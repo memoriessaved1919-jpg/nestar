@@ -35,6 +35,7 @@ const MemberSchema = new Schema(
 
 		memberPassword: {
 			type: String,
+			select: false,
 			required: true,
 		},
 
@@ -42,7 +43,7 @@ const MemberSchema = new Schema(
 			type: String,
 		},
 
-		memberAdress: {
+		memberAddress: {
 			type: String,
 		},
 
@@ -56,63 +57,64 @@ const MemberSchema = new Schema(
 		},
 
 		memberProperties: {
-			type: String,
+			type: Number,
 			default: 0,
 		},
 
 		memberArticles: {
-			type: String,
+			type: Number,
 			default: 0,
 		},
 
 		memberFollowers: {
-			type: String,
+			type: Number,
 			default: 0,
 		},
 
 		memberFollowing: {
-			type: String,
+			type: Number,
 			default: 0,
 		},
 
 		memberPoints: {
-			type: String,
+			type: Number,
 			default: 0,
 		},
 
 		memberLikes: {
-			type: String,
+			type: Number,
 			default: 0,
 		},
 
 		memberViews: {
-			type: String,
+			type: Number,
 			default: 0,
 		},
 
 		memberComments: {
-			type: String,
+			type: Number,
 			default: 0,
 		},
 
 		memberRank: {
-			type: String,
+			type: Number,
 			default: 0,
 		},
 
 		memberWarnings: {
-			type: String,
+			type: Number,
 			default: 0,
 		},
 
 		memberBlocks: {
-			type: String,
+			type: Number,
 			default: 0,
 		},
 
-		delatedAt: {
+		deletedAt: {
 			type: Date,
 		},
 	},
 	{ timestamps: true, collection: 'members' },
 );
+export default MemberSchema;
