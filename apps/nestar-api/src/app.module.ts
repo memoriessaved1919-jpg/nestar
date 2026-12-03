@@ -8,10 +8,13 @@ import { AppResolver } from './app.resolver';
 import { ComponentsModule } from './components/components.module';
 import { DatabaseModule } from './database/database.module';
 
+// AppModule DEFINE qismi
 @Module({
+	// propertylar
 	imports: [
-		ConfigModule.forRoot(), // .env faylni o'qib, process.env ga qo'shadi
+		ConfigModule.forRoot(), // environmental variablellarni integratsiyasi .env faylni o'qib, process.env ga qo'shadi
 		GraphQLModule.forRoot({
+			// GraphQL integratsiyasini hosil qiladi. shu bilan loyihamiz REST Api server emas GraphQL Api backend server sifatida ishlashini taminlaydi.
 			driver: ApolloDriver, // GraphQL so'rovlarini Apollo Server qabul qilsin. Bu yagona majburiy sozlama.
 			playground: true, // localhost:3007/graphql ni brauzerda ochsangiz,
 			// GraphQL Playground chiqadi: so'rov yozib yuboradigan sahifa (Postman o'rnida).
