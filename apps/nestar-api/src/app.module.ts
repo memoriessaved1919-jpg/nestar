@@ -15,7 +15,8 @@ import { T } from './libs/types/common';
 	imports: [
 		ConfigModule.forRoot(), // environmental variablellarni integratsiyasi .env faylni o'qib, process.env ga qo'shadi
 		GraphQLModule.forRoot({
-			// GraphQL integratsiyasini hosil qiladi. shu bilan loyihamiz REST Api server emas GraphQL Api backend server sifatida ishlashini taminlaydi.
+			// GraphQL integratsiyasini hosil qiladi. shu bilan loyihamiz
+			// REST Api server emas GraphQL Api backend server sifatida ishlashini taminlaydi.
 			driver: ApolloDriver,
 			playground: true,
 			uploads: false,
