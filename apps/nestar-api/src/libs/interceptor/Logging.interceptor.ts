@@ -9,22 +9,23 @@ export class LoggingInterceptor implements NestInterceptor {
 	public intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
 		const recordTime = Date.now(); // soatga qarab vaqtni yozib qo'yadi
 		const requestType = context.getType<GqlContextType>();
+		// context = so'rov haqidagi ma'lumot
 
 		if (requestType === 'http') {
 			/* Develop If needed! */
 		} else if (requestType === 'graphql') {
 			/* (1) Print Request */
 			const gqlContext = GqlExecutionContext.create(context);
-			this.logger.log(`${this.stringify(gqlContext.getContext().req.body)}`, 'REQUEST');
+			this.logger.log(`${this.stringify(gqlContext.getContext().req.body)}`, 'REQUEST'); // req.body= login nick=Martin
 
 			/* (2) Errors handling via GraphQL */
 
 			/* (3) No Errors, giving Response below  */
 			return next.handle().pipe(
-				tap((context) => {
-					// contextda nima bor?
+				tap((info) => {
+					// contextda = resolver qaytargan natija
 					const responseTime = Date.now() - recordTime;
-					this.logger.log(`${this.stringify(context)} - ${responseTime}ms \n\n`, 'RESPONSE');
+					this.logger.log(`${this.stringify(info)} - ${responseTime}ms \n\n`, 'RESPONSE');
 				}),
 			);
 		}

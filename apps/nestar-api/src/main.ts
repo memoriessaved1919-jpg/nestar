@@ -9,5 +9,6 @@ async function bootstrap() {
 	app.useGlobalPipes(new ValidationPipe()); // Global ValidationPipe qo'shildi. Shu bilan barcha resolver'larda @UsePipes(ValidationPipe) yozishga hojat qolmaydi.
 	app.useGlobalInterceptors(new LoggingInterceptor());
 	await app.listen(process.env.PORT_API ?? 3000);
+	console.log();
 }
 void bootstrap();
