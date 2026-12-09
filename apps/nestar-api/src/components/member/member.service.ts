@@ -14,10 +14,10 @@ export class MemberService {
 		private authService: AuthService,
 	) {}
 	public async signup(input: MemberInput): Promise<Member> {
-		input.memberPassword = await this.authService.hashPassword(input.memberPassword);
+		input.memberPassword = await this.authService.hashPassword(input.memberPassword); //hashladik
 		try {
-			const result = await this.memberModel.create(input);
-			// TODO: Authentication via TOKEN
+			const result = await this.memberModel.create(input); // bazaga yozyapmiz
+			result.accessToken = await this.authService.createToken(result);
 			return result;
 		} catch (err) {
 			console.log('Error, Service.module;', err instanceof Error ? err.message : err);
@@ -27,7 +27,6 @@ export class MemberService {
 
 	public async login(input: LoginInput): Promise<Member> {
 		const { memberNick, memberPassword } = input;
-		console.log('input:', input);
 		const response: Member = await this.memberModel
 			.findOne({ memberNick: memberNick })
 			.select('+memberPassword')
@@ -42,9 +41,8 @@ export class MemberService {
 		// TODO: Compare Passwords
 
 		const isMatch = await this.authService.comparePasswords(input.memberPassword, response.memberPassword);
-		if (!isMatch) {
-			throw new InternalServerErrorException(Message.WRONG_PASSWORD);
-		}
+		if (!isMatch) throw new InternalServerErrorException(Message.WRONG_PASSWORD);
+		response.accessToken = await this.authService.createToken(response);
 
 		return response;
 	}
