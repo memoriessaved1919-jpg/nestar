@@ -26,7 +26,7 @@ export class AuthService {
 		});
 		delete payload.memberPassword;
 		console.log('payload:', payload);
-		return await this.jwtService.signAsync(payload);
+		return await this.jwtService.signAsync(payload); // muhr bosiladi
 	}
 
 	public async verifyToken(token: string): Promise<Member> {
