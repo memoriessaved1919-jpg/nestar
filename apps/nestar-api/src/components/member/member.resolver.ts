@@ -110,9 +110,9 @@ export class MemberResolver {
 		if (!validMime) throw new Error(Message.PROVIDE_ALLOWED_FORMAT);
 
 		const imageName = getSerialForImage(filename);
-		const url = `uploads/${target}/${imageName}`;
+		const url = `uploads/${target}/${imageName}`; // suratga yangi nom berdik
 		const stream = createReadStream();
-
+		//result true/false qaytaradi
 		const result = await new Promise((resolve, reject) => {
 			stream
 				.pipe(createWriteStream(url))
@@ -133,7 +133,7 @@ export class MemberResolver {
 	): Promise<string[]> {
 		console.log('Mutation: imagesUploader');
 
-		const uploadedImages = [];
+		const uploadedImages = []; // savat
 		const promisedList = files.map(async (img: Promise<FileUpload>, index: number): Promise<Promise<void>> => {
 			try {
 				const { filename, mimetype, encoding, createReadStream } = await img;
@@ -141,7 +141,7 @@ export class MemberResolver {
 				const validMime = validMimeTypes.includes(mimetype);
 				if (!validMime) throw new Error(Message.PROVIDE_ALLOWED_FORMAT);
 
-				const imageName = getSerialForImage(filename);
+				const imageName = getSerialForImage(filename); // suratga yangi nom berdik
 				const url = `uploads/${target}/${imageName}`;
 				const stream = createReadStream();
 
