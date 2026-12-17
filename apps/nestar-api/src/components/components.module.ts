@@ -13,7 +13,7 @@ import { BoardArticleModule } from './board-article/board-article.module';
 		MemberModule,
 		AuthModule,
 		PropertyModule,
-		BoardArticleModule,
+		BoardArticleModule, // community uchun
 		LikeModule,
 		ViewModule,
 		CommentModule,
